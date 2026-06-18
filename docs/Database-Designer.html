@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HealthcareClinicService Database Designer</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#0f172a;color:#e5e7eb}.toolbar{padding:16px;border-bottom:1px solid #334155;display:flex;gap:12px;align-items:center}.canvas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:16px}.table{border:1px solid #334155;border-radius:12px;background:#111827;box-shadow:0 8px 30px rgba(0,0,0,.2)}.table h3{margin:0;padding:12px;border-bottom:1px solid #334155}.column,.rel{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #1f2937}.rel{color:#93c5fd}.badge{font-size:11px;border:1px solid #475569;border-radius:999px;padding:2px 8px;color:#cbd5e1}.section{padding:8px 12px;color:#94a3b8;font-size:12px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="toolbar"><strong>HealthcareClinicService</strong><span class="badge">Database Designer</span><span class="badge">Tables: 5</span></div>
+<main class="canvas">
+<section class="table"><h3>Patients</h3><div class="section">Columns</div><div class="column"><span>Id</span><span>Guid</span></div>
+<div class="column"><span>Name</span><span>string</span></div>
+<div class="column"><span>PhoneNumber</span><span>string</span></div><div class="section">Relationships</div><div class="rel"><span>OneToMany</span><span>Appointment</span></div>
+<div class="rel"><span>OneToMany</span><span>Invoice</span></div></section>
+<section class="table"><h3>Doctors</h3><div class="section">Columns</div><div class="column"><span>Id</span><span>Guid</span></div>
+<div class="column"><span>Name</span><span>string</span></div>
+<div class="column"><span>Specialization</span><span>string</span></div><div class="section">Relationships</div><div class="rel"><span>OneToMany</span><span>Appointment</span></div></section>
+<section class="table"><h3>Appointments</h3><div class="section">Columns</div><div class="column"><span>Id</span><span>Guid</span></div>
+<div class="column"><span>PatientId</span><span>Guid</span></div>
+<div class="column"><span>DoctorId</span><span>Guid</span></div>
+<div class="column"><span>AppointmentDate</span><span>DateTime</span></div>
+<div class="column"><span>Status</span><span>string</span></div><div class="section">Relationships</div><div class="rel"><span>OneToOne</span><span>Prescription</span></div>
+<div class="rel"><span>ManyToOne</span><span>Patient</span></div>
+<div class="rel"><span>ManyToOne</span><span>Doctor</span></div></section>
+<section class="table"><h3>Prescriptions</h3><div class="section">Columns</div><div class="column"><span>Id</span><span>Guid</span></div>
+<div class="column"><span>AppointmentId</span><span>Guid</span></div>
+<div class="column"><span>Notes</span><span>string</span></div><div class="section">Relationships</div><div class="rel"><span>OneToOne</span><span>Appointment</span></div></section>
+<section class="table"><h3>Invoices</h3><div class="section">Columns</div><div class="column"><span>Id</span><span>Guid</span></div>
+<div class="column"><span>PatientId</span><span>Guid</span></div>
+<div class="column"><span>Amount</span><span>decimal</span></div><div class="section">Relationships</div><div class="rel"><span>ManyToOne</span><span>Patient</span></div></section>
+</main>
+</body>
+</html>
